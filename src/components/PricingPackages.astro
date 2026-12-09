@@ -3,44 +3,43 @@ const whatsappNumber = '51999999999';
 
 const packages = [
   {
+    number: '01',
     name: 'Lavado Express',
     price: 'S/ 35',
-    time: '45 min',
-    description: 'Limpieza rápida y segura para mantener tu auto impecable cada semana.',
+    time: '45 MINUTOS',
     featured: false,
     features: [
       'Prelavado con espuma activa pH neutro',
       'Lavado a mano con guante de microfibra',
-      'Limpieza de aros y llantas con brillo',
+      'Limpieza de aros y neumáticos',
       'Aspirado completo de cabina y maletera',
-      'Secado con aire y paños ultra suaves',
+      'Secado sin contacto con aire filtrado',
     ],
   },
   {
+    number: '02',
     name: 'Detailing Full',
     price: 'S/ 120',
-    time: '2.5 horas',
-    description: 'Renovación profunda interior y exterior con protección de pintura.',
+    time: '2.5 HORAS',
     featured: true,
-    badge: 'Más Vendido',
     features: [
-      'Todo lo del Lavado Express',
+      'Todo lo incluido en Lavado Express',
       'Descontaminado férrico y clay bar',
-      'Encerado sintético de alto brillo (3 meses)',
+      'Sellador sintético de alto brillo (3 meses)',
       'Limpieza profunda de tapiz, cuero y plásticos',
       'Acondicionamiento de motor y molduras',
     ],
   },
   {
+    number: '03',
     name: 'Tratamiento Cerámico',
     price: 'S/ 450',
-    time: '1 día',
-    description: 'Máximo brillo espejo y blindaje hidrofóbico contra sol, lluvia y suciedad.',
+    time: '1 DÍA',
     featured: false,
     features: [
       'Corrección de pintura en 2 pasos',
       'Eliminación de hasta 85% de micro-rayas',
-      'Sellador cerámico 9H (protección 2 años)',
+      'Recubrimiento cerámico 9H (2 años)',
       'Efecto hidrofóbico extremo en carrocería',
       'Tratamiento repelente en lunas y aros',
     ],
@@ -48,61 +47,54 @@ const packages = [
 ];
 ---
 
-<section id="paquetes" class="bg-carbon py-16 sm:py-24">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <div class="mx-auto max-w-2xl text-center">
-      <h2 class="font-display text-3xl font-black uppercase tracking-tight text-white sm:text-4xl">
-        Elige tu Paquete
-      </h2>
-      <p class="mt-3 text-sm text-zinc-400 sm:text-base">
-        Precios claros, sin sorpresas. Reserva tu turno en menos de 1 minuto por WhatsApp.
+<section id="paquetes" class="bg-carbon py-24 md:py-32">
+  <div class="mx-auto max-w-7xl px-6 md:px-12">
+    <!-- Numbered Micro-Title & Editorial Heading -->
+    <div class="mb-14">
+      <p class="text-xs uppercase tracking-[0.2em] text-white/50">
+        01 / PAQUETES
       </p>
+      <h2 class="mt-3 font-editorial text-4xl font-bold uppercase tracking-tight text-white md:text-6xl">
+        SERVICIOS DE PRECISIÓN
+      </h2>
     </div>
 
-    <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-stretch">
+    <!-- Architectural 3-Column Grid -->
+    <div class="grid grid-cols-1 divide-y divide-white/15 border-y border-white/15 md:grid-cols-3 md:divide-x md:divide-y-0">
       {packages.map((pkg) => {
         const waLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-          `Hola, quiero reservar el paquete "${pkg.name}" (${pkg.price}) en [NOMBRE DEL CAR WASH].`
+          `Hola, quiero reservar el paquete "${pkg.name}" (${pkg.price}) en IS1998 DETAILING.`
         )}`;
 
         return (
           <article
             class:list={[
-              'relative flex flex-col justify-between rounded-2xl bg-graphite p-6 sm:p-8 transition-transform duration-200 hover:-translate-y-1',
-              pkg.featured
-                ? 'border-2 border-racing shadow-2xl shadow-racing/15'
-                : 'border border-white/10',
+              'flex flex-col justify-between p-8 md:p-10',
+              pkg.featured && 'border-t-2 border-t-[#C85A32] bg-white/[0.03] md:border-t-2',
             ]}
           >
-            {pkg.featured && pkg.badge && (
-              <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-racing px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-white shadow-md">
-                {pkg.badge}
-              </span>
-            )}
-
             <div>
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="font-display text-xl font-extrabold uppercase text-white">
-                  {pkg.name}
-                </h3>
-                <span class="rounded-md bg-white/10 px-2.5 py-1 text-xs font-semibold text-zinc-200">
-                  ⏱ {pkg.time}
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium tracking-[0.2em] text-white/40">
+                  {pkg.number}
+                </span>
+                <span class="text-[11px] uppercase tracking-widest text-white/50">
+                  {pkg.time}
                 </span>
               </div>
 
-              <div class="mt-4 flex items-baseline gap-2">
-                <span class="font-display text-4xl font-black text-white sm:text-5xl">
-                  {pkg.price}
-                </span>
-                <span class="text-xs font-medium uppercase text-zinc-400">Auto / SUV</span>
-              </div>
+              <h3 class="mt-6 font-editorial text-2xl font-semibold uppercase tracking-wide text-white">
+                {pkg.name}
+              </h3>
 
-              <p class="mt-3 text-sm text-zinc-400">{pkg.description}</p>
+              <p class="mt-4 font-editorial text-5xl font-bold tracking-tight text-white">
+                {pkg.price}
+              </p>
 
-              <ul class="mt-6 space-y-3 border-t border-white/10 pt-6">
+              <ul class="mt-8 space-y-3 border-t border-white/10 pt-6">
                 {pkg.features.map((feat) => (
-                  <li class="flex items-start gap-2.5 text-sm text-zinc-200">
-                    <span class="mt-0.5 font-bold text-racing">✓</span>
+                  <li class="flex items-start gap-3 text-xs leading-relaxed text-white/70">
+                    <span class="text-white/40">—</span>
                     <span>{feat}</span>
                   </li>
                 ))}
@@ -114,13 +106,14 @@ const packages = [
               target="_blank"
               rel="noopener noreferrer"
               class:list={[
-                'mt-8 inline-flex w-full items-center justify-center rounded-xl px-5 py-3.5 text-sm font-extrabold uppercase tracking-wide transition-all active:scale-95',
+                'mt-10 inline-flex w-full items-center justify-between rounded-none px-6 py-4 text-xs font-semibold uppercase tracking-widest transition-colors',
                 pkg.featured
-                  ? 'bg-racing text-white shadow-lg shadow-racing/25 hover:bg-racing-hover'
-                  : 'bg-white/10 text-white hover:bg-racing hover:text-white',
+                  ? 'bg-white text-black hover:bg-zinc-200'
+                  : 'border border-white/25 text-white hover:border-white hover:bg-white hover:text-black',
               ]}
             >
-              Quiero este paquete →
+              <span>RESERVAR PAQUETE</span>
+              <span aria-hidden="true">→</span>
             </a>
           </article>
         );

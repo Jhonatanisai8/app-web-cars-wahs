@@ -5,6 +5,7 @@ import Hero from '../components/Hero.astro';
 import PricingPackages from '../components/PricingPackages.astro';
 import BeforeAfterGallery from '../components/BeforeAfterGallery.astro';
 import TrustAndLocation from '../components/TrustAndLocation.astro';
+import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 ---
 
@@ -16,10 +17,6 @@ import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
     <BeforeAfterGallery />
     <TrustAndLocation />
   </main>
-  <footer class="border-t border-white/10 bg-carbon py-8 text-center text-xs text-zinc-500">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      © {new Date().getFullYear()} [NOMBRE DEL CAR WASH]. Todos los derechos reservados.
-    </div>
-  </footer>
+  <Footer />
   <FloatingWhatsApp />
 </Layout>
