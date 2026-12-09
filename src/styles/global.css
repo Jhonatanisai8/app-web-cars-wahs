@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --color-carbon: #0A0A0C;
+  --color-graphite: #141418;
+  --color-graphite-light: #1E1E24;
+  --color-racing: #E11D48;
+  --color-racing-hover: #BE123C;
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-editorial: "Oswald", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0A0A0C;
+    color: #FFFFFF;
+    font-family: "Inter", system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Montserrat", system-ui, sans-serif;
+  }
+}
